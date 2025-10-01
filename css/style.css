@@ -237,6 +237,7 @@ background-color: #f0db21;
   line-height: 1.5;  
 }
 
+
 /* -------------------------------------------------------------------------- */
 /*                                  Contacto                                  */
 /* -------------------------------------------------------------------------- */
@@ -247,7 +248,7 @@ background-color: #f0db21;
     "header header"
     "main   main"
     "footer footer";
-  grid-template-columns: 3fr 1fr; /* main más ancho que aside */
+  grid-template-columns: 3fr 1fr;
   grid-template-rows: 150px 1fr 60px;
   gap: 10px;
   min-height: 100vh;
@@ -269,7 +270,7 @@ background-color: #f0db21;
   background: #4caf50;
   padding: 5rem;
   border-radius: 1rem;
-  width: 30%;
+  width: 30%;          /* ✅ en escritorio se ve más angosto */
   margin: auto;
   display: flex;
   flex-direction: column;
@@ -281,9 +282,11 @@ background-color: #f0db21;
   flex-direction: column;
   gap: 1rem;
 }
+
 .campo-form label {
   font-size: 2rem;
 }
+
 .campo-form input,
 .campo-form textarea {
   padding: 1rem;
@@ -303,11 +306,55 @@ background-color: #f0db21;
   cursor: pointer;
 }
 
+/* -------------------------------------------------------------------------- */
+/*                           📱 Media Queries                                 */
+/* -------------------------------------------------------------------------- */
 
+/* Tablet */
+@media (max-width: 768px) {
+  .grid-contacto {
+    grid-template-columns: 1fr;   /* ✅ todo a una sola columna */
+    grid-template-rows: auto auto auto;
+  }
 
+  .form {
+    width: 70%;      /* ✅ formulario más ancho */
+    padding: 3rem;
+  }
 
+  .titulo-contacto {
+    font-size: 3rem;
+  }
 
+  .campo-form label {
+    font-size: 1.6rem;
+  }
+}
 
+/* Celular */
+@media (max-width: 480px) {
+  .form {
+    width: 95%;      /* ✅ ocupa casi toda la pantalla */
+    padding: 2rem;
+  }
 
+  .titulo-contacto {
+    font-size: 2.2rem;
+    margin: 1.5rem 0;
+  }
 
+  .campo-form label {
+    font-size: 1.4rem;
+  }
 
+  .campo-form input,
+  .campo-form textarea {
+    font-size: 1.2rem;
+    padding: 0.8rem;
+  }
+
+  .form button {
+    font-size: 1.4rem;
+    padding: 0.8rem;
+  }
+}
